@@ -18,5 +18,8 @@ test.each([
   });
 
   expect(result.exitCode).toBe(1);
-  expect(result.stdout.toString()).toContain("Make sure you set permissions: id-token: write");
+  expect(result.stdout.toString()).toContain(
+    "::error::Unable to request a GitHub OIDC token. Make sure you set:%0Apermissions:%0A  ...%0A  id-token: write # required by roboteer-action",
+  );
+  expect(result.stderr.toString()).toBe("");
 });
