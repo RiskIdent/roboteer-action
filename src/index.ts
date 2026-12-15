@@ -26,6 +26,14 @@ function getInput(): Inputs {
 
 async function main() {
   const input = getInput();
+  if (!process.env.ACTIONS_ID_TOKEN_REQUEST_URL || !process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN) {
+    core.error(`Unable to request a GitHub OIDC token. Make sure you set:
+permissions:
+  ...
+  id-token: write # required by roboteer-action`);
+    process.exitCode = 1;
+    return;
+  }
   const githubToken = await core.getIDToken(input.audience);
 
   const payload = JSON.parse(Buffer.from(githubToken.split(".")[1], "base64").toString());
